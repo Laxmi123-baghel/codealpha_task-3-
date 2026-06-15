@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: #262525;
+}
+
+
+.portfolio-container{
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    position: relative;
+}
+
+.navlist{
+    display: flex;
+    gap: 3rem;
+    width: 100%;
+    height: 15vh;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+}
+
+.navlist li{
+    list-style: none;
+}
+
+.navlist li a{
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: #fff;
+    position: relative;
+}
+
+.navlist li a::after,
+.navlist .active::after{
+    content: "";
+    position: absolute;
+    background: #fff;
+    width: 100%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: .5s;
+}
+
+.navlist li a:hover::after,
+.navlist .active::after{
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.left-container,
+.right-container{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.left-container{
+    width: 70%;
+    background: #262525;
+    padding-left: 3rem;
+}
+
+.right-container{
+    width: 30%;
+    background: linear-gradient(-45deg,#3877ff,#262525 70%);
+}
+
+.icons{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.icons .fa-brands{
+    color: #bbb;
+    font-size: 1.7rem;
+    transition: .4s;
+}
+
+.icons .fa-brands:hover{
+    color: #5DB9EE;
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.content{
+    margin-left: 4rem;
+    animation: slideLeft 1.2s ease;
+}
+
+.content .intro{
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.content .intro span{
+    color: #5DB9EE;
+}
+
+.content h1{
+    font-size: 4rem;
+    color: #5DB9EE;
+}
+
+.content .detail{
+    font-size: 1.1rem;
+    color: #fff;
+    max-width: 38rem;
+    margin: 1rem 0 3rem;
+    line-height: 1.8rem;
+}
+
+.btn-container button{
+    border: 2px solid #5DB9EE;
+    font-size: 1rem;
+    padding: .8rem 1.5rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.btn-container button:first-child{
+    background: #5DB9EE;
+    color: #262525;
+}
+
+.btn-container button:last-child{
+    background: transparent;
+    color: #5DB9EE;
+    margin-left: 1rem;
+}
+
+.btn-container button:first-child:hover{
+    background: transparent;
+    color: #5DB9EE;
+}
+
+.btn-container button:last-child:hover{
+    background: #5DB9EE;
+    color: #262525;
+}
+
+.design .circle{
+    aspect-ratio: 1;
+    position: absolute;
+    border-radius: 50%;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+}
+
+.circle:nth-child(1){
+    width: 38rem;
+    background: linear-gradient(
+        90deg,
+        transparent 50%,
+        #3877ff 50%
+    );
+}
+
+.circle:nth-child(2){
+    width: 30rem;
+    background-image: url("image/laxmi.jpeg");
+    background-size: cover;
+    background-position: center;
+    border: 1rem solid white;
+    box-shadow:
+    0 0 1rem #fff,
+    inset 0 0 1rem #fff,
+    0 0 2rem #3877ff,
+    inset 0 0 2rem #3877ff,
+    0 0 4rem #3877ff;
+}
+
+.section{
+    padding: 100px 10%;
+    text-align: center;
+    color: #fff;
+}
+
+.section h2{
+    color: #5DB9EE;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.section p{
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+
+.skill-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.skill{
+    padding: 12px 25px;
+    border: 2px solid #5DB9EE;
+    border-radius: 30px;
+    transition: .4s;
+}
+
+.skill:hover{
+    background: #5DB9EE;
+    color: #262525;
+    transform: translateY(-5px);
+}
+
+.project-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card{
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #5DB9EE;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.project-card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #5DB9EE;
+}
+
+
+.contact-info{
+    margin-bottom: 2rem;
+}
+
+.contact-form{
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+}
+
+.contact-form button{
+    background: #5DB9EE;
+    color: #262525;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.contact-form button:hover{
+    background: #fff;
+}
+
+@keyframes slideLeft{
+    from{
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@media(max-width: 768px){
+
+    .portfolio-container{
+        flex-direction: column;
+    }
+
+    .left-container,
+    .right-container{
+        width: 100%;
+    }
+
+    .content{
+        margin-left: 1rem;
+    }
+
+    .content h1{
+        font-size: 2.5rem;
+    }
+
+    .navlist{
+        gap: 1rem;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 1rem;
+    }
+
+    .circle:nth-child(1){
+        width: 20rem;
+    }
+
+    .circle:nth-child(2){
+        width: 15rem;
+    }
+
+    .project-card{
+        width: 100%;
+    }
+
+    .icons{
+        display: none;
+    }
+}
